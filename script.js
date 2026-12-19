@@ -1,75 +1,70 @@
 
 // ========================================
-// 1. AUTOMATIC COPYRIGHT YEAR
+// 01. WEBSITE ELEMENTS
 // ========================================
 
+const header = document.querySelector("header");
+
+const sections = document.querySelectorAll("main > section");
+
+const navLinks = document.querySelectorAll(
+    '.nav-links a[href^="#"]'
+);
+
+const backToTop = document.getElementById("back-to-top");
+
 const year = document.getElementById("year");
+
+
+// ========================================
+// 02. COPYRIGHT YEAR
+// ========================================
 
 year.textContent = new Date().getFullYear();
 
 
 // ========================================
-// 2. WEBSITE ELEMENTS
-// ========================================
-
-const header = document.querySelector("header");
-const sections = document.querySelectorAll("main section");
-const navLinks = document.querySelectorAll(".nav-links a");
-const backToTop = document.getElementById("back-to-top");
-
-
-// ========================================
-// 3. RESPONSIVE HEADER HEIGHT
+// 03. RESPONSIVE HEADER
 // ========================================
 
 function updateHeaderHeight() {
 
-    const headerHeight = header.offsetHeight;
-
     document.documentElement.style.setProperty(
         "--header-height",
-        headerHeight + "px"
+        header.offsetHeight + "px"
     );
 
 }
 
 updateHeaderHeight();
 
-window.addEventListener("resize", updateHeaderHeight);
-
 if ("ResizeObserver" in window) {
 
-    const headerObserver = new ResizeObserver(updateHeaderHeight);
+    const observer = new ResizeObserver(() => {
 
-    headerObserver.observe(header);
+        updateHeaderHeight();
+        scheduleUpdate();
+
+    });
+
+    observer.observe(header);
 
 }
 
 
 // ========================================
-// 4. ACTIVE NAVIGATION
+// 04. ACTIVE NAVIGATION
 // ========================================
 
 function updateNavigation() {
 
     let currentSection = "home";
 
-    const headerHeight = header.offsetHeight;
-    const scrollPosition = window.scrollY;
-
-    const pageHeight = document.documentElement.scrollHeight;
-    const viewportHeight = window.innerHeight;
-
-    const maximumScroll = pageHeight - viewportHeight;
-
-    // Identify the current visible section.
+    const threshold = header.offsetHeight + 80;
 
     sections.forEach(section => {
 
-        const sectionTop =
-            section.getBoundingClientRect().top;
-
-        if (sectionTop <= headerHeight + 80) {
+        if (section.getBoundingClientRect().top <= threshold) {
 
             currentSection = section.id;
 
@@ -77,31 +72,34 @@ function updateNavigation() {
 
     });
 
-    // Correctly highlight Contact at the bottom.
+    const maximumScroll =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    // Highlight Contact when the visitor reaches the bottom.
 
     if (
         maximumScroll > 0 &&
-        scrollPosition >= maximumScroll - 5
+        window.scrollY >= maximumScroll - 5
     ) {
 
         currentSection = "contact";
 
     }
 
-    // Update navigation appearance and accessibility.
-
     navLinks.forEach(link => {
 
-        const destination = link.getAttribute("href");
+        const isActive =
+            link.getAttribute("href") === "#" + currentSection;
 
-        if (destination === "#" + currentSection) {
+        link.classList.toggle("active", isActive);
 
-            link.classList.add("active");
+        if (isActive) {
+
             link.setAttribute("aria-current", "location");
 
         } else {
 
-            link.classList.remove("active");
             link.removeAttribute("aria-current");
 
         }
@@ -112,7 +110,7 @@ function updateNavigation() {
 
 
 // ========================================
-// 5. BACK-TO-TOP BUTTON VISIBILITY
+// 05. BACK-TO-TOP VISIBILITY
 // ========================================
 
 function updateBackToTop() {
@@ -123,20 +121,10 @@ function updateBackToTop() {
 
 
 // ========================================
-// 6. BACK-TO-TOP FUNCTIONALITY
+// 06. BACK-TO-TOP FUNCTIONALITY
 // ========================================
 
 backToTop.addEventListener("click", () => {
-
-    // Update the URL to reflect the home section.
-
-    window.history.replaceState(null, "", "#home");
-
-    // Respect the visitor's motion preferences.
-
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     // Move keyboard focus before the button disappears.
 
@@ -144,7 +132,15 @@ backToTop.addEventListener("click", () => {
         preventScroll: true
     });
 
-    // Return to the top.
+    // Update the current section in the URL.
+
+    window.history.replaceState(null, "", "#home");
+
+    // Respect the user's motion preference.
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     window.scrollTo({
         top: 0,
@@ -155,7 +151,7 @@ backToTop.addEventListener("click", () => {
 
 
 // ========================================
-// 7. EFFICIENT SCROLL UPDATES
+// 07. EFFICIENT SCROLL UPDATES
 // ========================================
 
 let isUpdating = false;
@@ -179,17 +175,47 @@ function scheduleUpdate() {
 
 }
 
+
+// ========================================
+// 08. EVENT LISTENERS
+// ========================================
+
 window.addEventListener("scroll", scheduleUpdate, {
     passive: true
 });
 
-window.addEventListener("resize", scheduleUpdate);
+window.addEventListener("resize", () => {
 
-window.addEventListener("load", scheduleUpdate);
+    updateHeaderHeight();
+    scheduleUpdate();
+
+});
+
+window.addEventListener("load", () => {
+
+    updateHeaderHeight();
+    scheduleUpdate();
+
+});
 
 
 // ========================================
-// 8. INITIALIZE WEBSITE
+// 09. PROJECT DETAILS
+// ========================================
+
+const projectDetails = document.querySelectorAll(
+    ".project-details"
+);
+
+projectDetails.forEach(details => {
+
+    details.addEventListener("toggle", scheduleUpdate);
+
+});
+
+
+// ========================================
+// 10. INITIALIZE
 // ========================================
 
 updateNavigation();
