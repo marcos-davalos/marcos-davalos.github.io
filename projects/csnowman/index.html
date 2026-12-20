@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="An interactive C++ word-guessing game by Marcos Davalos, powered by WebAssembly.">
+
+    <title>CSnowman | Marcos Davalos</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a class="brand" href="https://marcos-davalos.github.io/">
+            Marcos Davalos
+        </a>
+
+        <a class="back-link" href="https://marcos-davalos.github.io/#projects">
+            &larr; Back to Portfolio
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">INTERACTIVE PROJECT</span>
+
+            <h1>CSnowman<span>.</span></h1>
+
+            <p>Marvel Character Guessing Game</p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>WebAssembly</span>
+                <span>Object-Oriented Programming</span>
+            </div>
+        </section>
+
+        <section class="game-card">
+
+            <div class="game-header">
+                <span class="status-label">
+                    <span class="status-dot"></span>
+                    Interactive Demo
+                </span>
+
+                <button id="restart" disabled>
+                    New Game
+                </button>
+            </div>
+
+            <div class="game-layout">
+
+                <div class="snowman-panel">
+
+                    <svg id="snowman" viewBox="0 0 300 300" role="img" aria-label="Snowman illustration">
+
+                        <ellipse cx="150" cy="275" rx="110" ry="12" class="ground" />
+
+                        <!-- Snowman body -->
+                        <circle id="part-1" cx="150" cy="222" r="50" class="snow-part snow" />
+
+                        <circle id="part-2" cx="150" cy="145" r="38" class="snow-part snow" />
+
+                        <circle id="part-3" cx="150" cy="85" r="30" class="snow-part snow" />
+
+                        <!-- Arms -->
+                        <g id="part-4" class="snow-part arms">
+                            <path d="M115 140 L65 105 L48 110
+                                     M65 105 L60 85" />
+                            <path d="M185 140 L235 105 L252 110
+                                     M235 105 L240 85" />
+                        </g>
+
+                        <!-- Eyes and mouth -->
+                        <g id="part-5" class="snow-part coal">
+                            <circle cx="140" cy="78" r="4" />
+                            <circle cx="160" cy="78" r="4" />
+                            <circle cx="140" cy="98" r="2.5" />
+                            <circle cx="150" cy="102" r="2.5" />
+                            <circle cx="160" cy="98" r="2.5" />
+                        </g>
+
+                        <!-- Carrot nose -->
+                        <polygon id="part-6" points="150,85 177,90 150,95" class="snow-part carrot" />
+
+                        <!-- Buttons and scarf -->
+                        <g id="part-7" class="snow-part">
+                            <circle cx="150" cy="140" r="5" class="coal" />
+                            <circle cx="150" cy="160" r="5" class="coal" />
+                            <circle cx="150" cy="205" r="5" class="coal" />
+                            <circle cx="150" cy="230" r="5" class="coal" />
+
+                            <rect x="119" y="108" width="62" height="13" rx="5" class="scarf" />
+
+                            <rect x="165" y="116" width="13" height="42" rx="4" class="scarf" />
+                        </g>
+
+                        <!-- Hat -->
+                        <g id="part-8" class="snow-part hat">
+                            <rect x="128" y="23" width="44" height="34" rx="3" />
+
+                            <rect x="113" y="53" width="74" height="9" rx="3" />
+                        </g>
+
+                    </svg>
+
+                    <p class="snowman-caption">
+                        Every incorrect guess builds the snowman.
+                    </p>
+
+                </div>
+
+                <div class="play-panel">
+
+                    <div class="attempts">
+                        <span>Attempts remaining</span>
+                        <strong id="tries">8 / 8</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-bar"></div>
+                    </div>
+
+                    <div id="word" class="word">
+                        Loading...
+                    </div>
+
+                    <p id="message" aria-live="polite">
+                        Initializing C++ game engine...
+                    </p>
+
+                    <div id="keyboard" class="keyboard"></div>
+
+                    <p class="keyboard-hint">
+                        Click a letter or use your keyboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="project-details">
+
+            <h2>About the Project</h2>
+
+            <p>
+                CSnowman is an interactive word-guessing game
+                originally developed in C++ as part of my
+                Object-Oriented Programming coursework at
+                Fullerton College. This browser adaptation
+                uses WebAssembly to execute the C++ game logic
+                directly within a web browser.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>1,253</strong>
+                    <span>Character entries</span>
+                </div>
+
+                <div class="stat">
+                    <strong>8</strong>
+                    <span>Incorrect attempts allowed</span>
+                </div>
+
+                <div class="stat">
+                    <strong>3</strong>
+                    <span>Original C++ classes</span>
+                </div>
+
+                <div class="stat">
+                    <strong>WASM</strong>
+                    <span>Browser game engine</span>
+                </div>
+
+            </div>
+
+            <p class="academic-note">
+                Originally developed for CSCI 123 F,
+                Fullerton College, Fall 2026.
+                Incorporates instructor-provided starter materials.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Designed by Marcos Davalos</p>
+        <p>Powered by C++ &amp; WebAssembly</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+
+</body>
+
+</html>
