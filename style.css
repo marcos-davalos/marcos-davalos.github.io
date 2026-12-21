@@ -1916,3 +1916,27 @@ h3 {
         border-color: var(--accent);
     }
 }
+
+/* SIGNATURE MD LOGO */
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: #086773;
+    text-decoration: none;
+}
+
+.logo-underline,
+.logo::before,
+.logo::after {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    .logo {
+        color: #22C5CF;
+    }
+}

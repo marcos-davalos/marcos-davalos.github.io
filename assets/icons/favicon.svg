@@ -2,22 +2,15 @@
      viewBox="0 0 64 64">
 
     <rect width="64" height="64"
-          rx="10" fill="#00244E"/>
+          rx="12" fill="#041F26"/>
 
-    <text x="32" y="40"
-          text-anchor="middle"
+    <text x="32" y="33"
           font-family="Arial, sans-serif"
-          font-size="36"
+          font-size="30"
           font-weight="bold"
-          letter-spacing="-3"
-          fill="#FFFFFF">md</text>
-
-    <rect x="8" y="48"
-          width="22" height="5"
-          rx="1" fill="#FFFFFF"/>
-
-    <rect x="34" y="48"
-          width="22" height="5"
-          rx="1" fill="#FF7900"/>
+          text-anchor="middle"
+          dominant-baseline="central"
+          letter-spacing="-1"
+          fill="#22C5CF">MD</text>
 
 </svg>
